@@ -75,8 +75,9 @@ async def process_subgroup_choice(callback: types.CallbackQuery):
     subgroup = int(callback.data.split("_")[1])
     
     with SessionLocal() as db:
-        user = db.query(UserRepository.get_or_create(db, callback.from_user.id).group_id) # берем текущую группу
-        UserRepository.update_user_group(db, callback.from_user.id, group_id=user, subgroup=subgroup)
+        # Получаем текущего пользователя чтобы взять group_id
+        user = UserRepository.get_or_create(db, callback.from_user.id)
+        UserRepository.update_user_group(db, callback.from_user.id, group_id=user.group_id, subgroup=subgroup)
 
     await callback.message.edit_text(
         "🎉 Профиль успешно настроен!\n\n📅 Выбери день недели для просмотра расписания:",

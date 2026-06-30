@@ -15,6 +15,10 @@ class Group(Base):
     course = Column(Integer, nullable=False)
     group_number = Column(String, nullable=False)
 
+    __table_args__ = (
+        UniqueConstraint('faculty_id', 'course', 'group_number', name='uq_group'),
+    )
+
     faculty = relationship("Faculty", back_populates="groups")
     lessons = relationship("Schedule", back_populates="group")
 
