@@ -79,6 +79,7 @@ async def process_subgroup_choice(callback: types.CallbackQuery):
         UserRepository.update_user_group(db, callback.from_user.id, group_id=user, subgroup=subgroup)
 
     await callback.message.edit_text(
-        "🎉 Профиль успешно настроен! Теперь ты будешь получать актуальное расписание."
+        "🎉 Профиль успешно настроен!\n\n📅 Выбери день недели для просмотра расписания:",
+        reply_markup=inline.get_main_menu_keyboard() # 👈 Меняем клавиатуру на главное меню
     )
     await callback.answer()
